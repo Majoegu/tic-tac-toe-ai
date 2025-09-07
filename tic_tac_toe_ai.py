@@ -1,4 +1,3 @@
-import sys
 
 '''board = {
     1: ' ',
@@ -101,15 +100,15 @@ def insertLetter(letter, position):
     printBoard(board)
     if (checkDraw()):
       print("Draw!")
-      exit()
+      
 
     if checkForWin():
       if letter == 'X':
         print("Bot wins!")
-        exit()
+        
       else:
         print("Player wins! ")
-        exit()
+        
 
   else:
     print("Can't insert there!")
@@ -138,8 +137,6 @@ compMove() --> this ensures that the bot makes the optimal move each turn.
 - restore the board to its original state (bactrack)
 -update 'bestScore' and 'bestMove' if the score returned by minimax is higher than bestScore
 - insert the bot's mark('X') at 'bestMove'
-
-
 '''
 
 def compMove():
@@ -158,9 +155,9 @@ def compMove():
   return
 
 '''minimax parameters :
-# 'board'  = the current board state
-# 'depth'  = the depth of the recursion tree
-# isMaximizing = a boolean indicating its the maximizing player's turn
+ 'board'  = the current board state
+ 'depth'  = the depth of the recursion tree
+  isMaximizing = a boolean indicating its the maximizing player's turn
 
 >> if isMaximizing is True (the bot's turn), 
 --> the algorithm tries to maximize the score
@@ -227,31 +224,14 @@ def startGame():
     compMove()
   
 
-'''def startGame():
-  printBoard(board)
-  while True:
-   if checkForWin():
-    break
-   playerMove()
-   if checkForWin():
-    break
-   compMove()
-  return'''
-
-'''def playAgain():
-  response = input("Would you like to play again (yes/no) ").lower()
-  if response == "yes":
-    return True
-  else : 
-    print("Bye")
-    return False'''
-
 #main
-'''while True:
- if not startGame():
-   break
- if not playAgain():
-   break'''
-startGame()
+while True:
+  startGame()      
+  if not playAgain():  
+      print("Thanks for playing! Bye 👋")
+      break
+
+
+
 
 
