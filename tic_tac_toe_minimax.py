@@ -1,3 +1,4 @@
+import random 
 
 '''board = {
     1: ' ',
@@ -22,6 +23,11 @@ def printBoard(board): #prints the board template
   print("\n")
 
 
+def reset_board():
+  # clear the existing global board in-place. Used when the game restarts
+  for k in board.keys():
+      board[k] = ' '
+
 
 
 def spaceIsFree(position):
@@ -29,7 +35,7 @@ def spaceIsFree(position):
     return True
   else:
     return False
-    
+
 ''' return board[position] == " " ''' 
 
 #print(spaceIsFree(1))
@@ -100,15 +106,15 @@ def insertLetter(letter, position):
     printBoard(board)
     if (checkDraw()):
       print("Draw!")
-      
+
 
     if checkForWin():
       if letter == 'X':
         print("Bot wins!")
-        
+
       else:
         print("Player wins! ")
-        
+
 
   else:
     print("Can't insert there!")
@@ -139,7 +145,25 @@ compMove() --> this ensures that the bot makes the optimal move each turn.
 - insert the bot's mark('X') at 'bestMove'
 '''
 
-def compMove():
+def get_empty_positions():
+  return [k for k, v in board.items() if v == ' ']
+
+def compMove(difficulty = "hard"):
+
+  #EASY, random legal moves
+  if difficulty == "easy":
+    move = random.choice(get_empty_positions())
+    insertLetter(bot,move)
+    return
+
+  #MEDIUM, 50% random moves, 50% optimal moves
+  if difficulty == "medium" and random.random() < 0.5:
+    move = random.choice(get_empty_positions())
+    insertLetter(bot,move)
+    return
+
+
+  # HARD MODE (Unbeatable), full minimax moves
   bestScore = -1000
   bestMove = 0  # just initializing, (0 does not exists)
 
@@ -181,6 +205,7 @@ def compMove():
 '''
 
 
+
 def minimax(board, depth, isMaximizing):
   if checkWhichMarkWon(bot):
     return 100 - depth
@@ -217,12 +242,36 @@ def minimax(board, depth, isMaximizing):
     return bestScore
 
 
+#Players can choose how difficult the bot is
+def ask_difficulty():
+  while True:
+      d = input("Select difficulty (easy / medium / hard): ").strip().lower()
+      if d in ("easy", "medium", "hard"):
+          return d
+      print("Please type: easy, medium, or hard.")
+    
+
+
+
 def startGame():
+  reset_board()
   printBoard(board)
-  while not checkForWin():
+  difficulty = ask_difficulty()
+  while True:
     playerMove()
-    compMove()
-  
+    if checkForWin():
+        return
+    if checkDraw():
+        return
+
+    compMove(difficulty)
+    if checkForWin():
+        return
+    if checkDraw():
+        return
+    
+def playAgain():
+  return input("Play again (yes/no)? ").strip().lower() == "yes"
 
 #main
 while True:
@@ -230,7 +279,6 @@ while True:
   if not playAgain():  
       print("Thanks for playing! Bye 👋")
       break
-
 
 
 
